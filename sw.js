@@ -1,10 +1,10 @@
 /* Know That Beat (Song Deck) service worker — makes the page + data work with no signal.
- * Bump CACHE, and the build in index.html's <meta> to match, when you change the page. That clears old copies and tells open tabs to update.
+ * Bump CACHE, and the build in game.html's and index.html's <meta> to match, when you change the page. That clears old copies and tells open tabs to update.
  * Same-origin requests are network-first: phones get the newest page whenever
  * they're online, and the cached copy is the fallback when there's no signal.
  * Note: audio still streams from YouTube and needs a connection to play.
  */
-const CACHE = "knowthatbeat-v1.1.0";
+const CACHE = "knowthatbeat-v1.2.0";
 const SHELL = [
   "./icons/vinny.svg",
   "./guide.html", "./launch.css", "./news.html", "./transfer.html", "./js/transfer.js",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'">
-<meta name="build" content="knowthatbeat-v1.1.0">
+<meta name="build" content="knowthatbeat-v1.2.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f3eb">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1798,7 +1798,9 @@
 <div id="sheet"></div>
 <aside id="connection" role="status" hidden>Offline · Reconnect for music</aside><footer><span id="status">loading&hellip;</span><div class="footnav">
   <details name="foot"><summary>What’s new</summary><a href="./news.html">Release notes</a>
-    <div class="story"><strong>v1.1 · New name: Know That Beat</strong>
+    <div class="story"><strong>v1.2 · New home: knowthatbeat.com</strong>
+    <p>Know That Beat has its own address. Played at the old one? <a href="./transfer.html">Bring your scores</a> in the same browser.</p>
+    <strong>v1.1 · New name: Know That Beat</strong>
     <p>Track Record is now Know That Beat. It’s the same game with a new logo. Your scores, streaks and trophies are all still here.</p>
     <strong>v1.0.3 · One song library</strong>
     <p>Every game now draws from the full song library, so there’s one less thing to set up.</p>
@@ -7225,7 +7227,7 @@
       }
     }catch(e){ if(!preview.querySelector("img")) preview.textContent = "Couldn’t draw the podium. You can still share the scores."; }
   }
-  function shareHome(){ return location.origin + location.pathname.replace(/(index\.html|cards(\.html)?)$/, ""); }   // always the public site
+  function shareHome(){ return "https://knowthatbeat.com/"; }   // always the public site, from the cards site too
   function shareAddress(){ return shareHome().replace(/^https?:\/\//, "").replace(/\/$/, ""); }
   // The dare under every shared score, on the picture and in the words.
   var DARE = CARDS ? "What’s your Track Record?" : "Know that beat? Prove it.", CARD_FONT = 'px "Space Grotesk","DM Sans",sans-serif';
