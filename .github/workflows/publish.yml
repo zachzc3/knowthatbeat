@@ -1,0 +1,52 @@
+name: Sync and publish
+
+# Copies the newest game and song data from songdeck, then publishes the site.
+# Runs every day, on every push here, and from the Actions tab.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 21 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          repository: zachzc3/songdeck
+          ref: main
+          path: .songdeck
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check the songs
+        run: python3 .songdeck/build/check_deck.py
+      - name: Sync
+        run: python3 build/sync.py .songdeck && rm -rf .songdeck
+      - name: Save changes
+        run: |
+          git config user.name "knowthatbeat-bot"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Sync from songdeck"; git push; }
+      - name: Collect the site
+        run: mkdir ../site && cp -r *.html *.js *.css *.json *.jpg *.webmanifest js vendor icons ../site/ && mv ../site _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4
